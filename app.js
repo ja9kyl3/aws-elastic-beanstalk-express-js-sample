@@ -1,6 +1,13 @@
-const express = require('express');
-const app = express();
-const port = 8080;
+const express = require("express");
 
-app.get('/', (req, res) => res.send("Hello from my AWS continuous delivery pipeline!"));
-console.log(`App running on http://localhost:${port}`);
+const app = express();
+
+const port = process.env.PORT || 8080;
+
+app.get("/", (req, res) =>
+  res.send("Hello from my AWS continuous delivery pipeline!")
+);
+
+app.listen(port, "0.0.0.0", () => {
+  console.log(`App running on http://localhost:${port}`);
+});
